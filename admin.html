@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Hospital Admin Panel</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial;
+
+            background:#0f172a;
+
+            color:white;
+
+            padding:30px;
+        }
+
+        .container{
+
+            width:95%;
+
+            margin:auto;
+
+            background:#111827;
+
+            border-radius:20px;
+
+            padding:30px;
+
+            box-shadow:0px 0px 30px rgba(0,0,0,0.5);
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:30px;
+
+            font-size:36px;
+
+            color:#60a5fa;
+        }
+
+        h2{
+
+            margin-bottom:20px;
+
+            color:#cbd5e1;
+        }
+
+        label{
+
+            display:block;
+
+            margin-top:15px;
+
+            margin-bottom:8px;
+
+            color:#cbd5e1;
+        }
+
+        input, select{
+
+            width:100%;
+
+            padding:14px;
+
+            background:#1e293b;
+
+            border:1px solid #334155;
+
+            border-radius:10px;
+
+            color:white;
+
+            font-size:15px;
+
+            outline:none;
+        }
+
+        input:focus, select:focus{
+
+            border:1px solid #2563eb;
+        }
+
+        button{
+
+            padding:12px 20px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:linear-gradient(90deg,#2563eb,#7c3aed);
+
+            color:white;
+
+            cursor:pointer;
+
+            margin-top:20px;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            transform:scale(1.05);
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+
+            margin-top:30px;
+        }
+
+        th{
+
+            background:#1e293b;
+
+            padding:15px;
+
+            color:#60a5fa;
+        }
+
+        td{
+
+            padding:12px;
+
+            border-bottom:1px solid #334155;
+        }
+
+        tr:hover{
+
+            background:#1e293b;
+        }
+
+        .delete-btn{
+
+            color:#ef4444;
+
+            text-decoration:none;
+
+            margin-left:10px;
+
+            font-weight:bold;
+        }
+
+        .table-input{
+
+            background:#0f172a;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏥 Hospital Management Dashboard</h1>
+
+<h2>Add Patient Record</h2>
+
+<form action="/add" method="POST">
+
+<label>Patient Name</label>
+
+<input
+type="text"
+name="patient_name"
+placeholder="Enter patient name"
+required>
+
+<label>Diagnosis</label>
+
+<input
+type="text"
+name="diagnosis"
+placeholder="Enter diagnosis"
+required>
+
+<label>Consulted Doctor</label>
+
+<input
+type="text"
+name="consulted_doctor"
+placeholder="Enter doctor name"
+required>
+
+<label>Department</label>
+
+<select name="department" required>
+
+<option value="">
+Select Department
+</option>
+
+<option value="ENT">
+ENT
+</option>
+
+<option value="Emergency">
+Emergency
+</option>
+
+<option value="Cardiology">
+Cardiology
+</option>
+
+<option value="Neurology">
+Neurology
+</option>
+
+<option value="General">
+General
+</option>
+
+<option value="Pediatrics">
+Pediatrics
+</option>
+
+<option value="Gynaecology">
+Gynaecology
+</option>
+
+<option value="Orthopaedics">
+Orthopaedics
+</option>
+
+<option value="Gastroenterology">
+Gastroenterology
+</option>
+
+</select>
+
+<label>Medical History</label>
+
+<input
+type="text"
+name="medical_history"
+placeholder="Enter medical history"
+required>
+
+<label>Medication</label>
+
+<input
+type="text"
+name="medication"
+placeholder="Enter medication"
+required>
+
+<button type="submit">
+
+Add Patient
+
+</button>
+
+</form>
+
+<h2>Patient Records</h2>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+<th>Patient</th>
+<th>Diagnosis</th>
+<th>Doctor</th>
+<th>Department</th>
+<th>History</th>
+<th>Medication</th>
+<th>Action</th>
+
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+<form action="/edit/{{row.id}}" method="POST">
+
+<td>
+
+{{row.id}}
+
+</td>
+
+<td>
+
+<input
+type="text"
+name="patient_name"
+value="{{row.patient_name}}"
+class="table-input">
+
+</td>
+
+<td>
+
+<input
+type="text"
+name="diagnosis"
+value="{{row.diagnosis}}"
+class="table-input">
+
+</td>
+
+<td>
+
+<input
+type="text"
+name="consulted_doctor"
+value="{{row.consulted_doctor}}"
+class="table-input">
+
+</td>
+
+<td>
+
+<select
+name="department"
+class="table-input">
+
+<option selected>
+
+{{row.department}}
+
+</option>
+
+<option value="ENT">ENT</option>
+<option value="Emergency">Emergency</option>
+<option value="Cardiology">Cardiology</option>
+<option value="Neurology">Neurology</option>
+<option value="General">General</option>
+<option value="Pediatrics">Pediatrics</option>
+<option value="Gynaecology">Gynaecology</option>
+<option value="Orthopaedics">Orthopaedics</option>
+<option value="Gastroenterology">Gastroenterology</option>
+
+</select>
+
+</td>
+
+<td>
+
+<input
+type="text"
+name="medical_history"
+value="{{row.medical_history}}"
+class="table-input">
+
+</td>
+
+<td>
+
+<input
+type="text"
+name="medication"
+value="{{row.medication}}"
+class="table-input">
+
+</td>
+
+<td>
+
+<button type="submit">
+
+Update
+
+</button>
+
+<a
+href="/delete/{{row.id}}"
+class="delete-btn">
+
+Delete
+
+</a>
+
+</td>
+
+</form>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
